@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobStreet Virtual Career Fair — Yunnie Chang</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Shared portfolio styles: nav, buttons, blobs, variables -->
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Case study specific layout -->
+  <link rel="stylesheet" href="jobstreet.css" />
+</head>
+<body>
+
+  <!-- Navigation — links go back to main portfolio page -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Yunnie Chang</a>
+      <ul class="nav-links">
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="#" class="nav-resume-btn">Resume</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <ul>
+        <li><a href="index.html#projects" class="mobile-link">Projects</a></li>
+        <li><a href="index.html#about" class="mobile-link">About</a></li>
+        <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
+        <li><a href="#" class="mobile-link">Resume</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO
+       Title + intro on the left, project metadata card on the right.
+       Soft blobs sit behind for the same "living" feel as the portfolio.
+       ============================================================ -->
+  <header class="cs-hero">
+    <div class="blob cs-blob-1"></div>
+    <div class="blob cs-blob-2"></div>
+
+    <div class="cs-wide-wrap">
+      <div class="cs-hero-inner">
+
+        <div class="cs-hero-left">
+          <p class="cs-eyebrow">Case Study</p>
+          <h1 class="cs-title">JobStreet Virtual Career Fair</h1>
+          <p class="cs-intro">
+            Due to the pandemic, JobStreet could no longer hold physical career fairs,
+            disrupting their recruitment strategy across Southeast Asia. Together with
+            the Digital Transformation team, I designed the Virtual Career Fair
+            experience — including landing pages for job seekers and employers,
+            and an employer dashboard system.
+          </p>
+          <a href="index.html#projects" class="cs-back">← Back to projects</a>
+        </div>
+
+        <aside class="cs-meta-card">
+          <div class="cs-meta-item">
+            <span class="cs-meta-label">Client</span>
+            <span class="cs-meta-value">JobStreet by SEEK</span>
+          </div>
+          <div class="cs-meta-item">
+            <span class="cs-meta-label">My Role</span>
+            <span class="cs-meta-value">UI/UX Designer</span>
+          </div>
+          <div class="cs-meta-item">
+            <span class="cs-meta-label">Duration</span>
+            <span class="cs-meta-value">6 months</span>
+          </div>
+          <div class="cs-meta-item">
+            <span class="cs-meta-label">Tools</span>
+            <span class="cs-meta-value">Figma, Notion</span>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </header>
+
+
+  <!-- Cover image placeholder -->
+  <div class="cs-cover fade-in">
+    <div class="cs-img-placeholder cs-img-cover" role="img" aria-label="JobStreet VCF hero screenshot"></div>
+  </div>
+
+
+  <!-- ============================================================
+       PROBLEM
+       ============================================================ -->
+  <section class="cs-section fade-in">
+    <div class="cs-prose-wrap">
+      <p class="cs-label">Problem</p>
+      <h2 class="cs-heading">JobStreet couldn't host its annual career fair due to Covid-19</h2>
+      <p class="cs-body">
+        What was once a staple of annual career milestones had no venue. Virtual fairs
+        were uncommon at the time, so job seekers and employers didn't know what to
+        expect. The pressure was on to create something that felt familiar enough to
+        trust, yet flexible enough to work entirely online.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SOLUTION
+       ============================================================ -->
+  <section class="cs-section cs-section--tinted fade-in">
+    <div class="cs-prose-wrap">
+      <p class="cs-label">Solution</p>
+      <h2 class="cs-heading">Brought JobStreet's annual career fair online for the first time</h2>
+      <p class="cs-body">
+        Just like schools shifted to Zoom and work went remote, we decided the career
+        fair had to go virtual. To make this transition possible, I designed two core
+        experiences:
+      </p>
+    </div>
+
+    <div class="cs-wide-wrap cs-feature-grid fade-in">
+      <div class="cs-feature-box">
+        <div class="cs-feature-icon">📄</div>
+        <h3 class="cs-feature-title">Landing Pages</h3>
+        <ul class="cs-feature-list">
+          <li>Event Overview</li>
+          <li>Visual Walkthroughs</li>
+          <li>Clear CTA for Sign-Ups</li>
+          <li>Event Schedule</li>
+          <li>FAQs</li>
+        </ul>
+      </div>
+      <div class="cs-feature-box">
+        <div class="cs-feature-icon">📊</div>
+        <h3 class="cs-feature-title">Employer Dashboard</h3>
+        <ul class="cs-feature-list">
+          <li>Virtual Booth Setup</li>
+          <li>Candidate Management</li>
+          <li>Live Chat</li>
+          <li>Analytics Dashboard</li>
+          <li>Event Schedule</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       RESULTS & IMPACT — dark section with big stats
+       ============================================================ -->
+  <section class="cs-stats-section fade-in">
+    <div class="cs-prose-wrap">
+      <p class="cs-label cs-label--light">Results & Impact</p>
+      <h2 class="cs-heading cs-heading--light">Far exceeded all expectations</h2>
+      <p class="cs-body cs-body--light">
+        Moving the career fair online was a big leap for JobStreet and its users. The
+        landing pages made the unfamiliar feel trustworthy, while the employer dashboard
+        cut down manual work significantly. As a result, JobStreet successfully hosted
+        its biggest annual event entirely online.
+      </p>
+    </div>
+
+    <div class="cs-wide-wrap cs-stats-grid">
+      <div class="cs-stat">
+        <span class="cs-stat-number" data-target="4" data-suffix="M+">4M+</span>
+        <span class="cs-stat-desc">Unique visitors<br>in 7 days</span>
+      </div>
+      <div class="cs-stat">
+        <span class="cs-stat-number" data-target="100" data-suffix="K">100K</span>
+        <span class="cs-stat-desc">Concurrent users<br>per hour</span>
+      </div>
+      <div class="cs-stat">
+        <span class="cs-stat-number" data-target="70" data-suffix="%">70%</span>
+        <span class="cs-stat-desc">Reduction in<br>manual input</span>
+      </div>
+      <div class="cs-stat">
+        <span class="cs-stat-number" data-target="6" data-suffix="">6</span>
+        <span class="cs-stat-desc">Countries<br>launched in</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       DESIGN PROCESS
+       ============================================================ -->
+  <section class="cs-section fade-in">
+    <div class="cs-prose-wrap">
+      <p class="cs-label">Design Process</p>
+      <h2 class="cs-heading">Designing in Agile: Iteration, Feedback, and Collaboration</h2>
+      <p class="cs-body">
+        With virtual career fairs being a brand-new concept, we worked in short cycles,
+        testing ideas and gathering feedback from the team and clients to make sure we
+        were moving in the right direction.
+      </p>
+    </div>
+
+    <!-- Process flow diagram — CSS-built -->
+    <div class="cs-wide-wrap">
+      <div class="cs-process">
+        <div class="cs-process-step">
+          <div class="cs-process-node">01</div>
+          <p class="cs-process-label">Research &<br>Discovery</p>
+        </div>
+        <div class="cs-process-connector"></div>
+        <div class="cs-process-step">
+          <div class="cs-process-node">02</div>
+          <p class="cs-process-label">Information<br>Architecture</p>
+        </div>
+        <div class="cs-process-connector"></div>
+        <div class="cs-process-step">
+          <div class="cs-process-node">03</div>
+          <p class="cs-process-label">Wireframing &<br>Lo-fi Design</p>
+        </div>
+        <div class="cs-process-connector"></div>
+        <div class="cs-process-step">
+          <div class="cs-process-node">04</div>
+          <p class="cs-process-label">UI<br>Design</p>
+        </div>
+        <div class="cs-process-connector"></div>
+        <div class="cs-process-step">
+          <div class="cs-process-node">05</div>
+          <p class="cs-process-label">Prototyping</p>
+        </div>
+        <div class="cs-process-connector"></div>
+        <div class="cs-process-step">
+          <div class="cs-process-node">06</div>
+          <p class="cs-process-label">Development<br>Handoff</p>
+        </div>
+      </div>
+      <!-- Feedback loop indicator -->
+      <div class="cs-feedback-bar">
+        <span class="cs-feedback-label">↺ Continuous feedback loop throughout</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       RESEARCH & DISCOVERY
+       ============================================================ -->
+  <section class="cs-section cs-section--tinted fade-in">
+    <div class="cs-prose-wrap">
+      <p class="cs-label">Research & Discovery</p>
+      <h2 class="cs-heading">Starting with questions, not screens</h2>
+      <p class="cs-body">
+        Our team began by speaking with JobStreet's team to understand the pain points
+        of both job seekers and employers, uncovering what they needed most from a
+        virtual fair. We ran stakeholder interviews, reviewed competitor virtual events,
+        and mapped out what made physical career fairs feel valuable in the first place.
+      </p>
+    </div>
+    <div class="cs-wide-wrap fade-in">
+      <div class="cs-img-placeholder cs-img-regular" role="img" aria-label="Research findings and insights"></div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       INFORMATION ARCHITECTURE
+       ============================================================ -->
+  <section class="cs-section fade-in">
+    <div class="cs-prose-wrap">
+      <p class="cs-label">Information Architecture</p>
+      <h2 class="cs-heading">Mapping the experience</h2>
+      <p class="cs-body">
+        With those insights, I created site maps and task flows to clarify how people
+        would navigate the fair. The challenge was designing two very different
+        journeys — a job seeker casually browsing booths, and an employer actively
+        managing candidates — within a single cohesive system.
+      </p>
+    </div>
+    <div class="cs-wide-wrap fade-in">
+      <div class="cs-img-placeholder cs-img-wide" role="img" aria-label="Information architecture flow diagram"></div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       WIREFRAMING & LO-FI DESIGN
+       ============================================================ -->
+  <section class="cs-section cs-section--tinted fade-in">
+    <div class="cs-prose-wrap">
+      <p class="cs-label">Wireframing & Lo-fi Design</p>
+      <h2 class="cs-heading">Sketching, exploring, and refining</h2>
+      <p class="cs-body">
+        We started with low-fidelity sketches, rapidly translating concepts into
+        tangible forms. These weren't perfect, but they were conversation starters.
+        Sketches evolved through feedback from the product manager, Digital
+        Transformation team, and senior designer — each round tightening the logic
+        and improving the flow.
+      </p>
+    </div>
+    <div class="cs-wide-wrap fade-in">
+      <div class="cs-img-placeholder cs-img-regular" role="img" aria-label="Low-fidelity wireframes"></div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       UI DESIGN
+       ============================================================ -->
+  <section class="cs-section fade-in">
+    <div class="cs-prose-wrap">
+      <p class="cs-label">UI Design</p>
+      <h2 class="cs-heading">Brand, accessibility, and details</h2>
+      <p class="cs-body">
+        Once the core structure was solid, UI Design brought the experience to life.
+        Our goal was to create clean, professional, and accessible interfaces that not
+        only aligned with JobStreet's established branding but also minimised cognitive
+        load for users navigating a new system. We maintained clarity in every
+        component — from registration forms to dashboard layouts — ensuring every
+        interaction was smooth and intuitive.
+      </p>
+    </div>
+    <div class="cs-wide-wrap fade-in">
+      <div class="cs-img-placeholder cs-img-tall" role="img" aria-label="Final UI design screens"></div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PROTOTYPING
+       ============================================================ -->
+  <section class="cs-section cs-section--tinted fade-in">
+    <div class="cs-prose-wrap">
+      <p class="cs-label">Prototyping</p>
+      <h2 class="cs-heading">Bringing designs to life, fast</h2>
+      <p class="cs-body">
+        With the UI refined, I built interactive prototypes in Figma to simulate the
+        real experience. These were used in stakeholder reviews and usability
+        walkthroughs, helping us catch friction points before development began.
+        Prototypes also became a shared language between design and engineering,
+        reducing back-and-forth during handoff.
+      </p>
+    </div>
+    <div class="cs-wide-wrap fade-in">
+      <div class="cs-img-placeholder cs-img-regular" role="img" aria-label="Interactive prototype preview"></div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       REFLECTION
+       ============================================================ -->
+  <section class="cs-section fade-in">
+    <div class="cs-prose-wrap">
+      <p class="cs-label">Reflection</p>
+      <h2 class="cs-heading">The heartbeat of Agile is constant collaboration</h2>
+      <p class="cs-body">
+        Throughout this entire process, collaboration and feedback loops were our
+        pulse. We weren't designing in a silo. Partnering closely with the product
+        strategist, marketing team, and a senior UX designer, we maintained a
+        continuous feedback channel. This meant constant refinement of the UI,
+        adjusting flows based on stakeholder input, and ensuring our designs were not
+        just user-friendly but also technically feasible and business-relevant.
+        Ultimately, it was this collaborative dialogue that made the project a
+        shared success.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER — nav back to portfolio + next project
+       ============================================================ -->
+  <footer class="cs-footer">
+    <div class="cs-footer-inner">
+      <a href="index.html" class="cs-footer-logo">Yunnie Chang</a>
+      <div class="cs-footer-nav">
+        <a href="index.html#projects" class="cs-footer-link">← All projects</a>
+      </div>
+      <p class="footer-copy">© 2025 Yunnie Chang</p>
+    </div>
+  </footer>
+
+
+  <script src="case-study.js"></script>
+</body>
+</html>

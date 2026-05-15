@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yunnie Chang, UI/UX Designer</title>
+
+  <!-- Google Fonts: Syne (bold/characterful headings) + Inter (clean body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ==========================================================
+       NAVIGATION
+       Sticky bar — logo left, links right.
+       JavaScript adds .scrolled on scroll for frosted glass effect.
+       ========================================================== -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Yunnie Chang</a>
+
+      <!-- Desktop links (hidden on mobile) -->
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#" class="nav-resume-btn">Resume</a></li>
+      </ul>
+
+      <!-- Hamburger button: only visible on mobile -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Mobile dropdown (toggled by JavaScript) -->
+    <div class="mobile-menu" id="mobile-menu">
+      <ul>
+        <li><a href="#projects" class="mobile-link">Projects</a></li>
+        <li><a href="#about" class="mobile-link">About</a></li>
+        <li><a href="#contact" class="mobile-link">Contact</a></li>
+        <li><a href="#" class="mobile-link">Resume</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ==========================================================
+       HERO SECTION
+       Full-screen intro. The three .blob divs are large blurred
+       gradient circles that animate and follow the cursor via JS.
+       ========================================================== -->
+  <section id="hero">
+    <!-- Blob 1 — mint green, top-left -->
+    <div class="blob" id="blob1"></div>
+    <!-- Blob 2 — warm peach, right side -->
+    <div class="blob" id="blob2"></div>
+    <!-- Blob 3 — soft lavender, bottom-centre -->
+    <div class="blob" id="blob3"></div>
+
+    <!-- Hero text content sits above the blobs -->
+    <div class="hero-content">
+      <p class="hero-eyebrow">UI/UX Designer</p>
+      <h1 class="hero-heading">Bridging gaps between<br />design and tech</h1>
+      <p class="hero-sub">
+        I'm Yunnie Chang, a UI/UX designer with a background
+        in tech and a sharp eye for design
+      </p>
+      <!-- CTA button: smooth-scrolls to #projects -->
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================
+       PROJECTS SECTION
+       4 cards in a 2-column grid. Each card lifts on hover with
+       a gradient colour glow on the border.
+       ========================================================== -->
+  <section id="projects" class="section">
+    <!-- Parallax background layer — only this moves, content stays still -->
+    <div class="projects-bg"></div>
+    <div class="container">
+      <h2 class="section-title fade-in">Projects</h2>
+
+      <div class="projects-grid">
+
+        <!-- Card 1 — JobStreet: peach → orange -->
+        <div class="proj-card fade-in" data-theme="jobstreet"
+             onclick="window.location='jobstreet.html'"
+             role="link" aria-label="View JobStreet case study">
+          <div class="proj-top">
+            <img src="images/jobstreet-thumbnail.png" alt="JobStreet Virtual Career Fair preview" class="proj-top-img">
+          </div>
+          <div class="proj-glass">
+            <!-- SVG draws the folder outline stroke; JS sets the path -->
+            <svg class="proj-glass-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path class="proj-glass-path" fill="none"
+                    stroke="rgba(255,255,255,0.82)" stroke-width="1.5" />
+            </svg>
+            <div class="proj-glass-content">
+              <h3 class="proj-title">JobStreet Virtual Career Fair</h3>
+              <div class="proj-tags">
+                <span class="proj-tag">UI/UX Design</span>
+                <span class="proj-tag">Client Project</span>
+                <span class="proj-tag">Landing Page &amp; Dashboard</span>
+              </div>
+              <p class="proj-desc">A virtual solution for career fairs during COVID-19.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 — Tropicana: mint → green -->
+        <div class="proj-card fade-in" data-theme="tropicana">
+          <div class="proj-top"></div>
+          <div class="proj-glass">
+            <svg class="proj-glass-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path class="proj-glass-path" fill="none"
+                    stroke="rgba(255,255,255,0.82)" stroke-width="1.5" />
+            </svg>
+            <div class="proj-glass-content">
+              <h3 class="proj-title">Tropicana Ticketing App</h3>
+              <div class="proj-tags">
+                <span class="proj-tag">UI/UX Design</span>
+                <span class="proj-tag">Mobile App</span>
+              </div>
+              <p class="proj-desc">A centralised ticketing app for Tropicana's events.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 — Lively Tea: lavender → purple -->
+        <div class="proj-card fade-in" data-theme="lively-tea">
+          <div class="proj-top"></div>
+          <div class="proj-glass">
+            <svg class="proj-glass-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path class="proj-glass-path" fill="none"
+                    stroke="rgba(255,255,255,0.82)" stroke-width="1.5" />
+            </svg>
+            <div class="proj-glass-content">
+              <h3 class="proj-title">Lively Tea Microsite</h3>
+              <div class="proj-tags">
+                <span class="proj-tag">UI/UX Design</span>
+                <span class="proj-tag">Responsive Design</span>
+                <span class="proj-tag">UX Optimization</span>
+              </div>
+              <p class="proj-desc">UX approach to reducing drop-offs on Lively Tea's launch microsite.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 — MBO Cinema: sky → teal -->
+        <div class="proj-card fade-in" data-theme="mbo">
+          <div class="proj-top"></div>
+          <div class="proj-glass">
+            <svg class="proj-glass-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path class="proj-glass-path" fill="none"
+                    stroke="rgba(255,255,255,0.82)" stroke-width="1.5" />
+            </svg>
+            <div class="proj-glass-content">
+              <h3 class="proj-title">MBO Cinema Website Redesign</h3>
+              <div class="proj-tags">
+                <span class="proj-tag">UI/UX Design</span>
+                <span class="proj-tag">Web Design</span>
+                <span class="proj-tag">School Project</span>
+              </div>
+              <p class="proj-desc">A full redesign of the MBO Cinema website.</p>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- .projects-grid -->
+    </div><!-- .container -->
+  </section>
+
+
+  <!-- ==========================================================
+       ABOUT SECTION
+       Bento grid layout with glassmorphism cells and floating
+       gradient blobs behind them (same palette as the hero).
+       ========================================================== -->
+  <section id="about" class="section">
+
+    <!-- Background gradient blobs — same palette as hero, subtle -->
+    <div class="about-blob about-blob--1"></div>
+    <div class="about-blob about-blob--2"></div>
+    <div class="about-blob about-blob--3"></div>
+    <div class="about-blob about-blob--4"></div>
+
+    <div class="container">
+      <div class="bento-grid">
+
+        <!-- ═══ Rows 1 & 2 — 240px | 1fr | 1.4fr ═══ -->
+        <div class="bento-rows-top">
+
+          <!-- ① Photo — spans rows 1 & 2 -->
+          <div class="bento-cell bento-photo fade-in">
+            <img src="" alt="Yunnie Chang" class="bento-photo-img" />
+          </div>
+
+          <!-- ② Intro -->
+          <div class="bento-cell bento-intro fade-in">
+            <h2 class="bento-intro-heading">Hi, I'm Yunnie 👋</h2>
+            <p class="bento-intro-sub">UI/UX Designer · Kuala Lumpur, Malaysia</p>
+          </div>
+
+          <!-- ③ Bio -->
+          <div class="bento-cell bento-bio fade-in">
+            <p class="about-bio">My background in tech means I design with developers in mind.</p>
+          </div>
+
+          <!-- ④ Experience -->
+          <div class="bento-cell bento-experience fade-in">
+            <p class="exp-text">I've designed for JobStreet, Sime Darby, and Nestlé, across mobile apps, dashboards, and web.</p>
+          </div>
+
+          <!-- ⑤ Skills — chips only, no label -->
+          <div class="bento-cell bento-skills fade-in">
+            <div class="skills-wrap">
+              <span class="skill-pill">UX Research</span>
+              <span class="skill-pill">User Flows</span>
+              <span class="skill-pill">Wireframing</span>
+              <span class="skill-pill">Prototyping</span>
+              <span class="skill-pill">AI Integration</span>
+              <span class="skill-pill">Design Systems</span>
+              <span class="skill-pill">Responsive Design</span>
+              <span class="skill-pill">Basic Coding Knowledge</span>
+            </div>
+          </div>
+
+        </div><!-- .bento-rows-top -->
+
+        <!-- ═══ Row 3 — 1.5fr | 1fr | 1fr ═══ -->
+        <div class="bento-row-bottom">
+
+        <!-- ⑥ Toolstack — icons only, centred, no label -->
+        <div class="bento-cell bento-toolstack fade-in">
+          <div class="tool-icons">
+
+            <figure class="tool-icon" aria-label="Figma">
+              <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-hidden="true">
+                <rect width="48" height="48" rx="12" fill="#F24E1E"/>
+                <text x="24" y="32" text-anchor="middle" fill="white" font-size="22" font-family="system-ui,sans-serif" font-weight="700">F</text>
+              </svg>
+            </figure>
+
+            <figure class="tool-icon" aria-label="FigJam">
+              <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-hidden="true">
+                <rect width="48" height="48" rx="12" fill="#7B61FF"/>
+                <text x="24" y="31" text-anchor="middle" fill="white" font-size="15" font-family="system-ui,sans-serif" font-weight="700">FJ</text>
+              </svg>
+            </figure>
+
+            <figure class="tool-icon" aria-label="Maze">
+              <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-hidden="true">
+                <rect width="48" height="48" rx="12" fill="#6C4BFF"/>
+                <text x="24" y="32" text-anchor="middle" fill="white" font-size="22" font-family="system-ui,sans-serif" font-weight="700">M</text>
+              </svg>
+            </figure>
+
+            <figure class="tool-icon" aria-label="Notion">
+              <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-hidden="true">
+                <rect width="48" height="48" rx="12" fill="#191919"/>
+                <text x="24" y="32" text-anchor="middle" fill="white" font-size="22" font-family="system-ui,sans-serif" font-weight="700">N</text>
+              </svg>
+            </figure>
+
+            <figure class="tool-icon" aria-label="Miro">
+              <svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-hidden="true">
+                <rect width="48" height="48" rx="12" fill="#FFD02F"/>
+                <text x="24" y="32" text-anchor="middle" fill="#1A1200" font-size="18" font-family="system-ui,sans-serif" font-weight="700">Mi</text>
+              </svg>
+            </figure>
+
+          </div>
+        </div>
+
+        <!-- ⑦ Outside of Work -->
+        <div class="bento-cell bento-outside fade-in">
+          <div class="outside-emojis" aria-hidden="true">💃 ✈️</div>
+          <p class="outside-text">How I stay creative outside of Figma.</p>
+        </div>
+
+        <!-- ⑧ Contact CTA -->
+        <div class="bento-cell bento-contact fade-in">
+          <h3 class="bento-cta-title">Have a project<br>in mind?</h3>
+          <p class="bento-cta-sub">I'd love to hear about it.</p>
+          <a href="#contact" class="btn btn-primary">Let's talk →</a>
+        </div>
+
+        </div><!-- .bento-row-bottom -->
+
+      </div><!-- .bento-grid -->
+    </div><!-- .container -->
+  </section>
+
+
+  <!-- ==========================================================
+       CONTACT / FOOTER
+       Dark section with CTA heading, email link, LinkedIn button,
+       and copyright.
+       ========================================================== -->
+  <footer id="contact">
+    <div class="footer-blob footer-blob--1"></div>
+    <div class="footer-blob footer-blob--2"></div>
+    <div class="footer-blob footer-blob--3"></div>
+    <div class="container footer-inner fade-in">
+      <h2 class="footer-heading">Let's build something<br />together</h2>
+
+      <a href="mailto:wannie.cwn@gmail.com" class="footer-email">
+        wannie.cwn@gmail.com
+      </a>
+
+      <div class="footer-socials">
+        <a
+          href="https://www.linkedin.com/in/chang-wan-nie-yunnie-a995941ba/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          LinkedIn ↗
+        </a>
+      </div>
+
+      <p class="footer-copy">© 2025 Yunnie Chang</p>
+    </div>
+  </footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>

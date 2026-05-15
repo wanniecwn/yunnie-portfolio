@@ -1,0 +1,1308 @@
+/* ================================================================
+   YUNNIE CHANG — Portfolio Stylesheet
+
+   Table of Contents:
+   01. CSS Variables  — all colours, fonts, spacing in one place
+   02. Reset & Base   — browser default overrides
+   03. Typography     — heading/body font rules
+   04. Layout Utils   — .container, .section
+   05. Navigation     — sticky nav + frosted glass + mobile menu
+   06. Hero           — full-viewport intro
+   07. Blobs          — animated gradient background shapes
+   08. Projects       — 2-column card grid
+   09. About          — two-column bio layout
+   10. Footer/Contact — dark CTA section
+   11. Buttons        — .btn-primary and .btn-outline
+   12. Fade-in        — scroll-triggered entrance animations
+   13. Responsive     — mobile breakpoints
+   ================================================================ */
+
+
+/* ----------------------------------------------------------------
+   01. CSS VARIABLES
+   Change these to retheme the entire site instantly.
+   Every colour, font, and spacing value lives here.
+   ---------------------------------------------------------------- */
+:root {
+  /* Background */
+  --bg:              #F8F7F4;   /* Warm near-white */
+  --surface:         #FFFFFF;   /* Cards, panels */
+  --surface-subtle:  #F2F0EC;   /* Slightly tinted background for About section */
+
+  /* Brand accent — rich indigo-violet (not corporate blue) */
+  --accent:          #6C5CE7;
+  --accent-dark:     #5849C2;
+  --accent-light:    #EAE7FF;
+
+  /* Pastel blob colours — fresh, unexpected, creative */
+  --blob-mint:       #9EEFD6;   /* Cool mint green */
+  --blob-peach:      #FFCFB3;   /* Warm peach-coral */
+  --blob-lavender:   #C9BBFF;   /* Soft lavender */
+  --blob-lemon:      #F0FAA0;   /* Zesty lemon-lime accent */
+
+  /* Text hierarchy */
+  --text-dark:       #1A1A2A;   /* Headings — near-black with a blue tint */
+  --text-medium:     #56566E;   /* Body paragraphs */
+  --text-light:      #9898AE;   /* Captions, secondary info */
+
+  /* Borders */
+  --border:          #E4E2EE;
+
+  /* Shadows */
+  --shadow-card:     0 2px 16px rgba(26, 26, 42, 0.06);
+  --shadow-hover:    0 20px 56px rgba(108, 92, 231, 0.16);
+
+  /* Tag pills (on project cards) */
+  --tag-bg:          #EDEAFF;
+  --tag-text:        #5849C2;
+
+  /* Skill pills (in About section) */
+  --pill-bg:         #EEECFF;
+  --pill-text:       #3D3480;
+
+  /* Typography */
+  --font-heading:    'Syne', sans-serif;
+  --font-body:       'Inter', sans-serif;
+
+  /* Layout */
+  --nav-height:      70px;
+  --container-max:   1160px;
+  --section-gap:     120px;
+
+  /* Motion curves */
+  --ease-out:        cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);  /* Slight overshoot = springy */
+}
+
+
+/* ----------------------------------------------------------------
+   02. RESET & BASE
+   Removes inconsistent browser defaults so we start from scratch.
+   ---------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;  /* Makes anchor links (#projects etc.) animate */
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  overflow-x: hidden; /* Blobs can be wide — prevent horizontal scroll */
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Remove underline from links by default; we add our own styles */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+
+/* ----------------------------------------------------------------
+   03. TYPOGRAPHY
+   Strong hierarchy: Syne for headings, Inter for body.
+   clamp() makes font sizes responsive without media queries.
+   ---------------------------------------------------------------- */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--text-dark);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+p {
+  color: var(--text-medium);
+}
+
+/* Shared section title style (used in Projects and About) */
+.section-title {
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  font-weight: 700;
+  margin-bottom: 52px;
+  color: var(--text-dark);
+}
+
+
+/* ----------------------------------------------------------------
+   04. LAYOUT UTILITIES
+   ---------------------------------------------------------------- */
+/* Centres content and limits max width */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* Consistent top/bottom padding for each section */
+.section {
+  padding: var(--section-gap) 0;
+}
+
+
+/* ----------------------------------------------------------------
+   05. NAVIGATION
+   Fixed to the top. JavaScript adds .scrolled class when the user
+   scrolls down, which triggers the frosted-glass effect.
+   ---------------------------------------------------------------- */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  height: var(--nav-height);
+  transition: background 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+
+/* Frosted glass: semi-transparent bg + blur. JavaScript adds this class. */
+#navbar.scrolled {
+  background: rgba(248, 247, 244, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px); /* Safari support */
+  box-shadow: 0 1px 0 var(--border);
+}
+
+/* Row: logo on left, links on right */
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* Logo / Name */
+.nav-logo {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  letter-spacing: -0.01em;
+  transition: color 0.2s;
+}
+.nav-logo:hover { color: var(--accent); }
+
+/* Desktop nav link list */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-medium);
+  position: relative;
+  transition: color 0.2s;
+}
+
+/* Animated underline on hover */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.25s var(--ease-out);
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { width: 100%; }
+
+/* Resume link is a pill button, not a plain text link */
+.nav-resume-btn {
+  background: var(--accent-light) !important;
+  color: var(--accent) !important;
+  padding: 7px 18px;
+  border-radius: 100px;
+  font-weight: 600 !important;
+  transition: background 0.2s, color 0.2s !important;
+}
+.nav-resume-btn::after { display: none !important; } /* No underline on pill */
+.nav-resume-btn:hover {
+  background: var(--accent) !important;
+  color: #fff !important;
+}
+
+/* --- Hamburger button (mobile only, hidden on desktop) --- */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-dark);
+  border-radius: 2px;
+  transition: transform 0.3s var(--ease-out), opacity 0.2s;
+}
+/* Animate hamburger into an X when menu is open */
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* --- Mobile dropdown menu --- */
+.mobile-menu {
+  display: none; /* Hidden by default; JS adds .open class */
+  position: absolute;
+  top: var(--nav-height);
+  left: 0;
+  width: 100%;
+  background: rgba(248, 247, 244, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 24px 20px;
+}
+.mobile-menu.open { display: block; }
+.mobile-menu ul { display: flex; flex-direction: column; }
+
+.mobile-link {
+  display: block;
+  padding: 14px 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s, padding-left 0.2s;
+}
+.mobile-link:hover {
+  color: var(--accent);
+  padding-left: 6px;
+}
+.mobile-menu li:last-child .mobile-link { border-bottom: none; }
+
+
+/* ----------------------------------------------------------------
+   06. HERO SECTION
+   Full viewport height, centred content, blobs behind everything.
+   ---------------------------------------------------------------- */
+#hero {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  transform-origin: center center; /* zoom-out scales from the middle of the screen */
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;  /* Keeps blobs contained within the hero */
+  padding: calc(var(--nav-height) + 60px) 32px 80px;
+}
+
+/* Small uppercase label above the main heading */
+.hero-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 22px;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease-out) 0.2s forwards;
+}
+
+/* Main heading: large and bold */
+.hero-heading {
+  font-size: clamp(2.16rem, 5.4vw, 4.176rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+  max-width: 820px;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-out) 0.4s forwards;
+}
+
+/* Subheading paragraph */
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.175rem);
+  font-weight: 400;
+  color: var(--text-medium);
+  max-width: 500px;
+  margin: 0 auto 44px;
+  line-height: 1.75;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-out) 0.6s forwards;
+}
+
+/* Hero content lives above the blobs */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* CTA button entrance */
+.hero-content .btn {
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-out) 0.8s forwards;
+}
+
+/* Keyframe for hero element entrances */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ----------------------------------------------------------------
+   07. BLOBS
+   Large, blurred, coloured circles that create the gradient
+   background effect. CSS handles shape morphing; JavaScript
+   moves them in response to the cursor (parallax).
+   ---------------------------------------------------------------- */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);       /* The blur creates the soft, diffused look */
+  opacity: 0.7;
+  pointer-events: none;     /* Mouse events pass right through */
+  will-change: transform;   /* Hint to browser to GPU-accelerate */
+  /* CSS animation only touches border-radius, so it doesn't
+     conflict with JS setting transform for cursor movement */
+  animation: morphBlob 12s ease-in-out infinite alternate;
+}
+
+/* Blob 1 — mint green, upper-left */
+#blob1 {
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle at 40% 40%, var(--blob-mint), transparent 68%);
+  top: 5%;
+  left: 3%;
+  animation-duration: 14s;
+}
+
+/* Blob 2 — warm peach, right side */
+#blob2 {
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle at 55% 45%, var(--blob-peach), transparent 68%);
+  top: 20%;
+  right: 4%;
+  animation-duration: 18s;
+  animation-delay: -5s;
+}
+
+/* Blob 3 — lavender, lower-centre */
+#blob3 {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle at 50% 55%, var(--blob-lavender), transparent 68%);
+  bottom: 10%;
+  left: 28%;
+  animation-duration: 22s;
+  animation-delay: -9s;
+}
+
+/* Blob shape morphing — only changes border-radius, not transform.
+   This gives an organic, living feel without conflicting with JS. */
+@keyframes morphBlob {
+  0%   { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  20%  { border-radius: 45% 55% 65% 35% / 50% 65% 35% 50%; }
+  40%  { border-radius: 30% 70% 50% 50% / 35% 50% 50% 65%; }
+  60%  { border-radius: 55% 45% 38% 62% / 62% 38% 62% 38%; }
+  80%  { border-radius: 40% 60% 55% 45% / 45% 55% 45% 55%; }
+  100% { border-radius: 70% 30% 45% 55% / 40% 60% 40% 60%; }
+}
+
+
+/* ----------------------------------------------------------------
+   08. PROJECTS SECTION
+   2-column card grid. Cards lift and glow on hover.
+   ---------------------------------------------------------------- */
+#projects {
+  /* No background here — the .projects-bg layer provides it */
+  position: relative;
+  z-index: 1;        /* above the sticky hero so it slides over the top of it */
+  overflow: hidden;  /* clips the oversized bg layer so it doesn't bleed outside */
+}
+
+/* Parallax background layer — absolutely fills the section plus extra room
+   top and bottom so the parallax travel never exposes a gap */
+.projects-bg {
+  position: absolute;
+  inset: -160px 0;   /* 160px extra on top and bottom = covers the full parallax range */
+  background: var(--bg);
+  z-index: 0;
+  will-change: transform;
+}
+
+/* Content sits above the moving background */
+#projects .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* 2-column grid — collapses to 1 column on mobile */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* ================================================================
+   PROJECT CARDS
+   Clean rectangle cards: gradient top, glassmorphism panel bottom.
+
+   The glass panel uses border-radius: 16px 16px 0 0 and a negative
+   margin-top so its rounded top corners curve up and overlap into
+   the gradient area — the same "floating panel" technique seen in
+   the reference design (macOS-style folder UI).
+
+   Per-card colours live on [data-theme] as CSS custom properties so
+   gradient, glow, and tag tint all stay in sync automatically.
+   ================================================================ */
+
+/* ---- Per-theme colour palettes ---- */
+
+/* JobStreet: warm peach → orange */
+.proj-card[data-theme="jobstreet"] {
+  --p-grad:      linear-gradient(140deg, #FFD5B8 0%, #FF8C42 100%);
+  --p-glow:      rgba(255, 120, 50, 0.30);
+  --p-tag-bg:    rgba(255, 120, 50, 0.13);
+  --p-tag-color: #B85410;
+}
+
+/* JobStreet has a real thumbnail image — no gradient tint on the frame.
+   Override card background to transparent and strip the gradient layer from
+   the ::before overlay so the frame is plain frosted glass. */
+.proj-card[data-theme="jobstreet"]         { background: transparent; }
+.proj-card[data-theme="jobstreet"]::before { background: rgba(255, 255, 255, 0.55); }
+
+/* Tropicana: fresh mint → emerald */
+.proj-card[data-theme="tropicana"] {
+  --p-grad:      linear-gradient(140deg, #B8FFE6 0%, #2EC47A 100%);
+  --p-glow:      rgba(46, 196, 122, 0.28);
+  --p-tag-bg:    rgba(46, 196, 122, 0.13);
+  --p-tag-color: #157A48;
+}
+
+/* Lively Tea: soft lavender → rich purple */
+.proj-card[data-theme="lively-tea"] {
+  --p-grad:      linear-gradient(140deg, #DDD5FF 0%, #7B5EA7 100%);
+  --p-glow:      rgba(123, 94, 167, 0.30);
+  --p-tag-bg:    rgba(123, 94, 167, 0.13);
+  --p-tag-color: #5A3E8A;
+}
+
+/* MBO Cinema: sky blue → deep teal */
+.proj-card[data-theme="mbo"] {
+  --p-grad:      linear-gradient(140deg, #B8EEFF 0%, #1AB8CC 100%);
+  --p-glow:      rgba(26, 184, 204, 0.28);
+  --p-tag-bg:    rgba(26, 184, 204, 0.13);
+  --p-tag-color: #0A8A9E;
+}
+
+/* ---- Card shell ---- */
+/*
+   overflow: hidden clips children to the 20px rounded rectangle,
+   so the gradient top and glass bottom stay inside the card shape.
+   display: flex + flex-direction: column lets the glass panel stretch
+   to fill remaining space, keeping all four cards equal height.
+*/
+.proj-card {
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;          /* contains the ::before glass frame overlay */
+  display: flex;
+  flex-direction: column;
+  /* The card background is the theme gradient — it fills the 16px frame area
+     and becomes the "content" that the glass overlay frosts. No glass applied
+     directly here; the ::before pseudo-element handles the frosted frame. */
+  background: var(--p-grad);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  padding: 16px 16px 0;
+  box-shadow:
+    0 2px 8px  rgba(0, 0, 0, 0.05),
+    0 8px 28px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+
+/* ---- Glass frame overlay ----
+   Absolutely fills the card but is masked to show only the 16px frame strips
+   (top, left, right). backdrop-filter blurs the gradient behind it, and the
+   rgba white tints it — together creating a true frosted-glass frame effect
+   where the card's theme gradient is visible through the frost.
+   The glass panel (z-index 3) sits on top of this overlay (z-index 2). */
+.proj-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  /* Two-layer background: white frost on top of the theme gradient */
+  background: rgba(255, 255, 255, 0.55), var(--p-grad);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  /* Mask: reveal only the 16px strips on top, left, and right.
+     The thumbnail area and glass panel area remain fully transparent. */
+  -webkit-mask-image:
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000);
+  -webkit-mask-size:     100% 16px,  16px 100%,  16px 100%;
+  -webkit-mask-position: top,        left,        right;
+  -webkit-mask-repeat:   no-repeat;
+  mask-image:
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000),
+    linear-gradient(#000, #000);
+  mask-size:     100% 16px,  16px 100%,  16px 100%;
+  mask-position: top,        left,        right;
+  mask-repeat:   no-repeat;
+}
+
+.proj-card[role="link"] { cursor: pointer; }
+
+/* Lift + gentle scale — card feels like it rises toward you */
+.proj-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:
+    0 20px 60px var(--p-glow),
+    0 4px 16px rgba(0, 0, 0, 0.07);
+}
+
+/* ---- Top portion (~55%) — gradient background, optional image ---- */
+.proj-top {
+  flex: 0 0 216px;
+  background: var(--p-grad);
+  position: relative;       /* needed for absolutely-positioned img + overlay */
+  overflow: hidden;          /* clips image to the rounded corners */
+  /* Inner radius = card border-radius (24px) − frame thickness (16px) */
+  border-radius: 8px 8px 0 0;
+}
+
+/* Full-cover thumbnail image (only present on cards that have one) */
+.proj-top-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Gradient overlay sits above the image so the card keeps its colour identity */
+.proj-top-grad {
+  position: absolute;
+  inset: 0;
+  background: var(--p-grad);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* ---- Glass panel ---- */
+/*
+   The panel is a frosted-glass rectangle whose top edge is carved into
+   a folder-tab silhouette by JS via clip-path: path('...').
+
+   JS computes per-card:
+     • tab width  = rendered title width + 16px each side (capped at 80% card)
+     • step down  = 16px gap + title height  (tab top → right panel edge)
+     • diagonal   = 24px wide angled drop from tab right to flat right edge
+   Then sets:
+     • glass.style.marginTop  — pulls panel up so the tab overlaps gradient
+     • glass.style.clipPath   — "path('M 0,0 L tabW,0 L ...')"
+     • SVG <path d="...">     — strokes the folder outline
+
+   Because clip-path clips backdrop-filter too, the frosted blur is
+   shaped to the folder silhouette exactly.
+*/
+.proj-glass {
+  position: relative;
+  z-index: 3;   /* above the ::before glass frame overlay (z-index 2) */
+  /* Initial margin-top — overridden per-card by JS once title height is known */
+  margin-top: -36px;
+  /* Break out of the card's 16px side padding to reach edge-to-edge */
+  margin-left: -16px;
+  width: calc(100% + 32px);
+  /* Matches the card's glass frame exactly — one continuous frosted enclosure */
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  /* clip-path set dynamically by JS — no static path here */
+}
+
+/* Inline SVG — absolutely fills the panel, draws the folder outline stroke.
+   Clipped by the same path on .proj-glass so only the inside edge shows. */
+.proj-glass-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible; /* allow stroke to render fully at the clip boundary */
+}
+
+/* Content sits on top of the SVG layer */
+.proj-glass-content {
+  position: relative;
+  z-index: 1;
+  /*
+     padding-top: 16px = the TAB_PAD constant in JS.
+     Positions the title exactly 16px below the tab's top edge.
+     Left 16px matches the 16px tab padding on each side of the title.
+  */
+  padding: 16px 24px 28px 16px;
+}
+
+/* ---- Content inside the glass panel ---- */
+.proj-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0;               /* JS controls spacing via layout geometry */
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.proj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 16px;        /* 16px below title = aligns with right-panel edge */
+  margin-bottom: 0;
+}
+
+/* Tag tint is drawn from the card's own theme variable */
+.proj-tag {
+  display: inline-block;
+  background: var(--p-tag-bg);
+  color: var(--p-tag-color);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.01em;
+}
+
+.proj-desc {
+  font-size: 0.875rem;
+  color: var(--text-medium);
+  line-height: 1.6;
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+
+/* ----------------------------------------------------------------
+   09. ABOUT SECTION — Bento Grid with Glassmorphism
+   ---------------------------------------------------------------- */
+
+#about {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Background blobs — same palette as hero, blurred and subtle */
+.about-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: morphBlob 14s ease-in-out infinite alternate;
+}
+
+/* Peach — top right */
+.about-blob--1 {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, var(--blob-peach), transparent 68%);
+  top: -8%;
+  right: 2%;
+  animation-duration: 17s;
+}
+
+/* Lavender — bottom left */
+.about-blob--2 {
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, var(--blob-lavender), transparent 68%);
+  bottom: -5%;
+  left: -4%;
+  animation-duration: 21s;
+  animation-delay: -7s;
+}
+
+/* Mint — mid centre */
+.about-blob--3 {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, var(--blob-mint), transparent 68%);
+  top: 38%;
+  left: 35%;
+  animation-duration: 19s;
+  animation-delay: -4s;
+}
+
+/* Sky blue — bottom right */
+.about-blob--4 {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, #B3DEFF, transparent 68%);
+  bottom: 15%;
+  right: 8%;
+  animation-duration: 24s;
+  animation-delay: -11s;
+}
+
+/* ---- Bento Grid — flex column wrapper so each row group
+        can have its own independent column definition ---- */
+.bento-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Rows 1 & 2: fixed portrait photo + two content columns */
+.bento-rows-top {
+  display: grid;
+  grid-template-columns: 240px 1fr 1.4fr;
+  gap: 16px;
+}
+
+/* Row 3: independent proportions — 1.5fr | 1fr | 1fr */
+.bento-row-bottom {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 16px;
+}
+
+/* ---- Shared glass cell style — DO NOT EDIT these glassmorphism values ---- */
+.bento-cell {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  padding: 24px;
+  position: relative;
+}
+
+/* ---- ① Photo cell — spans rows 1 & 2 ---- */
+.bento-photo {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    160deg,
+    var(--blob-mint) 0%,
+    var(--blob-lavender) 50%,
+    var(--blob-peach) 100%
+  );
+}
+
+.bento-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  color: transparent;
+}
+
+/* ---- ② Intro cell ---- */
+.bento-intro {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bento-intro-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+
+.bento-intro-sub {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-medium);
+}
+
+/* ---- ③ Bio cell ---- */
+.bento-bio {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+}
+
+.about-bio {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-medium);
+  margin-bottom: 0;
+}
+
+/* ---- ④ Experience cell ---- */
+.bento-experience {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+}
+
+.exp-text {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--text-medium);
+  margin-bottom: 0;
+}
+
+/* ---- ⑤ Skills cell — chips only, no label ---- */
+.bento-skills {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.skills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 0;
+}
+
+/* --chip-rot is set per-chip by JS; 0deg fallback keeps it flat on mobile */
+.skill-pill {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--pill-text);
+  font-family: var(--font-body);
+  font-size: 0.83rem;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 100px;
+  border: 1px solid rgba(108, 92, 231, 0.18);
+  transition: background 0.22s, color 0.22s, transform 0.22s var(--ease-spring);
+  cursor: default;
+  transform: rotate(var(--chip-rot, 0deg));
+}
+
+.skill-pill:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+  /* Preserve the per-chip rotation while lifting on hover */
+  transform: rotate(var(--chip-rot, 0deg)) translateY(-3px);
+}
+
+/* ---- ⑥ Toolstack cell — icon badges, centred, no label ---- */
+.bento-toolstack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tool-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.tool-icon {
+  margin: 0;
+  padding: 0;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tool-icon svg {
+  display: block;
+  border-radius: 12px;
+  transition: transform 0.22s var(--ease-spring), box-shadow 0.22s;
+  cursor: default;
+}
+
+.tool-icon svg:hover {
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+/* ---- ⑦ Outside of Work cell ---- */
+.bento-outside {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.outside-emojis {
+  font-size: 2.8rem;
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+
+.outside-text {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--text-light);
+  margin-bottom: 0;
+}
+
+/* ---- ⑧ Contact CTA cell ---- */
+.bento-contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.bento-cta-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  margin-bottom: 6px;
+}
+
+.bento-cta-sub {
+  font-size: 0.9rem;
+  color: var(--text-medium);
+  margin-bottom: 20px;
+}
+
+
+/* ----------------------------------------------------------------
+   10. FOOTER / CONTACT
+   Dark-themed section. Light text on near-black background.
+   ---------------------------------------------------------------- */
+#contact {
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+  padding: 60px 0 24px;
+}
+#contact::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 180px;
+  background: linear-gradient(to bottom, var(--bg), transparent);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.footer-inner {
+  text-align: center;
+  position: relative;
+  z-index: 3;
+}
+
+/* Colorful blobs behind footer content */
+.footer-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+}
+.footer-blob--1 {
+  width: 600px;
+  height: 600px;
+  top: -100px;
+  left: -100px;
+  background: radial-gradient(circle, var(--accent-light), transparent 68%);
+  opacity: 0.9;
+}
+.footer-blob--2 {
+  width: 500px;
+  height: 500px;
+  bottom: -80px;
+  right: -80px;
+  background: radial-gradient(circle, var(--blob-peach), transparent 68%);
+  opacity: 0.7;
+}
+.footer-blob--3 {
+  width: 840px;
+  height: 840px;
+  top: 58%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #FFCA28, transparent 68%);
+  opacity: 0.75;
+}
+
+/* Large dark heading */
+.footer-heading {
+  font-size: clamp(1.76rem, 4.4vw, 3.2rem);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 28px;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+/* Email — accent-coloured, with hover underline */
+.footer-email {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 40px;
+  position: relative;
+  transition: opacity 0.2s;
+}
+.footer-email::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.3s var(--ease-out);
+}
+.footer-email:hover::after { width: 100%; }
+.footer-email:hover { opacity: 0.85; }
+
+.footer-socials {
+  margin-bottom: 72px;
+}
+
+/* Copyright line */
+.footer-copy {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  font-family: var(--font-body);
+  letter-spacing: 0.02em;
+}
+
+
+/* ----------------------------------------------------------------
+   11. BUTTONS
+   .btn-primary — filled indigo with shadow
+   .btn-outline — transparent with a light border (for dark bg)
+   ---------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 15px 32px;
+  border-radius: 100px;
+  letter-spacing: 0.01em;
+  transition:
+    transform 0.3s var(--ease-spring),
+    box-shadow 0.3s var(--ease-out),
+    background 0.2s,
+    color 0.2s;
+}
+
+/* Primary: solid indigo */
+.btn-primary {
+  background: var(--accent);
+  color: #FFFFFF;
+  box-shadow: 0 6px 24px rgba(108, 92, 231, 0.40);
+}
+.btn-primary:hover {
+  background: var(--accent-dark);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(108, 92, 231, 0.50);
+}
+.btn-primary:active { transform: translateY(-2px); }
+
+/* Outline: for use on dark backgrounds */
+.btn-outline {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.80);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+}
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #fff;
+  transform: translateY(-4px);
+}
+
+
+/* ----------------------------------------------------------------
+   12. SCROLL FADE-IN ANIMATIONS
+   Elements with the class .fade-in start hidden and below their
+   final position. JavaScript's IntersectionObserver watches for
+   them entering the viewport, then adds .visible to trigger
+   the CSS transition.
+   ---------------------------------------------------------------- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.75s var(--ease-out),
+    transform 0.75s var(--ease-out);
+}
+
+/* JavaScript adds .visible when the element enters the viewport */
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger: each project card fades in slightly after the previous */
+.projects-grid .proj-card:nth-child(1) { transition-delay: 0ms; }
+.projects-grid .proj-card:nth-child(2) { transition-delay: 100ms; }
+.projects-grid .proj-card:nth-child(3) { transition-delay: 200ms; }
+.projects-grid .proj-card:nth-child(4) { transition-delay: 300ms; }
+
+/* Once the fade-in completes, restore the snappy hover transition.
+   (.fade-in sets transition: transform 0.75s which would slow down hover.) */
+.projects-grid .proj-card.visible {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+/* ----------------------------------------------------------------
+   13. RESPONSIVE — MOBILE
+   ---------------------------------------------------------------- */
+
+/* Tablet and below (≤ 860px): collapse to single column */
+@media (max-width: 860px) {
+  :root {
+    --section-gap: 88px;
+  }
+
+  /* Switch project grid to single column */
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Bento: both sub-grids collapse to 2 columns at tablet */
+  .bento-rows-top,
+  .bento-row-bottom {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Photo becomes a full-width banner — no longer spans rows */
+  .bento-photo {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 280px;
+  }
+
+  .bento-intro     { grid-column: auto; grid-row: auto; }
+  .bento-bio       { grid-column: auto; grid-row: auto; }
+  .bento-experience{ grid-column: auto; grid-row: auto; }
+  .bento-skills    { grid-column: 1 / -1; grid-row: auto; }
+}
+
+/* Mobile (≤ 768px): show hamburger, hide desktop links */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  .nav-inner { padding: 0 24px; }
+  .mobile-menu { padding: 8px 24px 20px; }
+}
+
+/* Small phones (≤ 600px): single-column bento, no chip rotations */
+@media (max-width: 600px) {
+  .bento-rows-top,
+  .bento-row-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-photo,
+  .bento-intro,
+  .bento-bio,
+  .bento-experience,
+  .bento-skills {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .bento-photo { min-height: 240px; }
+
+  /* Strip rotations — chips lay flat on mobile */
+  .skill-pill {
+    transform: none !important;
+  }
+}
+
+/* Small phones (≤ 480px): tighten spacing */
+@media (max-width: 480px) {
+  :root {
+    --section-gap: 72px;
+  }
+
+  .container { padding: 0 20px; }
+  .nav-inner { padding: 0 20px; }
+
+  .hero-heading { font-size: 1.872rem; }
+  .hero-sub { font-size: 0.975rem; }
+
+  .proj-glass-content { padding: 16px 16px 20px 16px; }
+  .proj-top           { flex: 0 0 182px; }
+
+  .btn { padding: 13px 26px; font-size: 0.875rem; }
+
+  /* Scale down blobs for performance and aesthetics on small screens */
+  #blob1 { width: 280px; height: 280px; }
+  #blob2 { width: 240px; height: 240px; }
+  #blob3 { width: 200px; height: 200px; }
+
+  /* Scale down about section blobs on mobile */
+  .about-blob--1 { width: 260px; height: 260px; }
+  .about-blob--2 { width: 220px; height: 220px; }
+  .about-blob--3 { width: 180px; height: 180px; }
+  .about-blob--4 { width: 160px; height: 160px; }
+}
